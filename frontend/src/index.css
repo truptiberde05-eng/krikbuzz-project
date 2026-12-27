@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0f1a;
+  --color-panel: #121a2b;
+  --color-line: #22304a;
+  --color-pitch: #22c55e;
+  --color-muted: #93a4c3;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-score: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+body { @apply bg-ink text-slate-100 font-sans antialiased min-h-screen; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-panel p-5 shadow-lg shadow-black/20; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-pitch px-4 py-2 font-semibold text-ink transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-2 font-medium transition hover:border-pitch cursor-pointer disabled:opacity-50; }
+  .input { @apply w-full rounded-lg border border-line bg-ink px-3 py-2 outline-none focus:border-pitch; }
+}
+
+*:focus-visible { outline: 2px solid var(--color-pitch); outline-offset: 2px; }
+@keyframes slide-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.animate-in { animation: slide-in .3s ease-out; }
+@media (prefers-reduced-motion: reduce) { .animate-in { animation: none; } }
