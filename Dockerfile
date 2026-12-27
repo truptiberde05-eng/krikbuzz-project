@@ -1,3 +1,5 @@
+
+
 # 1. Build the React app
 FROM node:24-alpine AS web
 WORKDIR /web
@@ -6,16 +8,17 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-# 2. Build the Spring Boot jar with the React files inside it
+# 2. Build the Spring Boot jar
 FROM maven:3.9-eclipse-temurin-17 AS app
 WORKDIR /app
 COPY pom.xml ./
+COPY maven-settings.xml /root/.m2/settings.xml
 RUN mvn -B -q dependency:go-offline
 COPY src ./src
 COPY --from=web /web/dist ./src/main/resources/static
 RUN mvn -B -q package -DskipTests
 
-# 3. Run on a small Java 17 runtime, not as root
+# 3. Run on Java 17
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 RUN addgroup -S app && adduser -S app -G app
