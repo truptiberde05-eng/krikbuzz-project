@@ -1,13 +1,25 @@
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Node.js
 node_modules/
+frontend/node_modules/
 dist/
+frontend/dist/
+
+# Java / Maven
 target/
+
+# Logs
 *.log
-*.class
+
+# IDE files
 .idea/
 .vscode/
 *.iml
+
+# Operating system
 .DS_Store
 Thumbs.db
