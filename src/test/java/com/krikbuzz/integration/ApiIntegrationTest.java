@@ -128,7 +128,7 @@ class ApiIntegrationTest {
         JsonNode answer = read(postJson("/api/matches/demo/ask", "{\"question\":\"Who is the top scorer?\"}", fan())
                 .andExpect(status().isOk()));
         assertEquals("DATABASE", answer.get("source").asText());
-        assertTrue(answer.get("answer").asText().contains("Aarav Rane with 4 from 1 balls"));
+      assertTrue(answer.get("answer").asText().contains("Aarav Rane with 4 runs from 1 balls"));
     }
 
     @Test
